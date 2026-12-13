@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#957db9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Uren">
+<title>Uren</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --paars:#957db9; --paars-d:#6f5a93; --paars-l:#f1ecf7;
+    --bg:#faf8fc; --tekst:#2e2738; --mute:#7a7286; --rand:#e6dfef;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--tekst);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-tap-highlight-color:transparent}
+  body{padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+  header{max-width:520px;margin:0 auto;padding:22px 20px 6px;display:flex;align-items:center;gap:12px}
+  header img{width:40px;height:40px;border-radius:11px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:25px;margin:0}
+  h1 em{color:var(--paars-d)}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:19px;margin:0 0 12px}
+  main{padding:10px 20px 20px;max-width:520px;margin:0 auto}
+  .scherm{display:none}.scherm.actief{display:block}
+  .kaart{background:#fff;border:1px solid var(--rand);border-radius:18px;padding:18px;margin-bottom:16px}
+  label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
+  select,input[type=text],input[type=number],input[type=date],input[type=time]{
+    width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--rand);
+    border-radius:12px;background:#fff;color:var(--tekst);-webkit-appearance:none;appearance:none;min-height:48px}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236f5a93' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+  select:disabled{background-color:var(--paars-l);opacity:1;color:var(--tekst)}
+  input:focus,select:focus{outline:2px solid var(--paars);outline-offset:1px}
+  .veld{margin-bottom:14px}
+  .rij{display:flex;gap:10px}.rij>*{flex:1;min-width:0}
+  input[type=date],input[type=time]{min-width:0;max-width:100%}
+  .teller{font-variant-numeric:tabular-nums;font-size:54px;text-align:center;margin:18px 0 4px;font-weight:300;letter-spacing:1px}
+  .status{text-align:center;color:var(--mute);min-height:22px;font-size:15px}
+  .grote-knop{display:block;width:190px;height:190px;margin:22px auto 6px;border-radius:50%;border:none;
+    font:inherit;font-size:26px;font-weight:600;color:#fff;background:var(--paars);
+    box-shadow:0 12px 30px rgba(149,125,185,.35);transition:transform .1s,background .2s}
+  .grote-knop.loopt{background:var(--paars-d);box-shadow:0 12px 30px rgba(111,90,147,.4)}
+  .grote-knop:active{transform:scale(.96)}
+  .grote-knop:disabled{background:#cfc5dd;box-shadow:none}
+  .knop{font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--paars);
+    background:var(--paars);color:#fff;min-height:48px}
+  .knop.licht{background:#fff;color:var(--paars-d)}
+  .knop.klein{font-size:14px;padding:8px 12px;min-height:38px}
+  .knop.vol{width:100%}
+  .linkknop{background:none;border:none;font:inherit;color:var(--paars-d);padding:6px 4px;font-size:15px}
+  .linkknop.weg{color:#a0526a}
+  .periodes{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto}
+  .periodes button{flex:1;font:inherit;font-size:14px;padding:9px 6px;border-radius:20px;border:1px solid var(--rand);background:#fff;color:var(--mute);white-space:nowrap}
+  .periodes button.actief{background:var(--paars);border-color:var(--paars);color:#fff}
+  .totaal-rij{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--paars-l);font-size:16px}
+  .totaal-rij:last-child{border-bottom:none}
+  .totaal-rij.som{font-weight:600;border-top:1px solid var(--rand);border-bottom:none;margin-top:4px;padding-top:12px}
+  .getal{font-variant-numeric:tabular-nums}
+  .dag{font-size:14px;color:var(--mute);margin:18px 0 6px}
+  .dag::first-letter{text-transform:uppercase}
+  .boeking{background:#fff;border:1px solid var(--rand);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .boeking.bewerk{border-color:var(--paars);background:var(--paars-l)}
+  .boeking .linkknop{font-size:18px;padding:8px 6px}
+  .boeking .info{flex:1;min-width:0}
+  .boeking .klant{font-weight:600}
+  .boeking .tijd{font-size:14px;color:var(--mute)}
+  .boeking .notitie{font-size:14px;color:var(--mute);font-style:italic;overflow-wrap:anywhere}
+  .boeking .duur{font-variant-numeric:tabular-nums;font-size:17px}
+  .klant-rij{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--paars-l)}
+  .klant-rij:last-child{border-bottom:none}
+  .klant-rij span{flex:1;font-size:17px;overflow-wrap:anywhere}
+  .leeg{color:var(--mute);text-align:center;padding:10px 0;font-size:15px}
+  details summary{cursor:pointer;color:var(--paars-d);font-size:16px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details[open] summary{margin-bottom:14px}
+  .uitleg{font-size:14px;color:var(--mute);margin:0 0 12px;line-height:1.45}
+  nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);border-top:1px solid var(--rand);
+    display:flex;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  nav button{flex:1;background:none;border:none;font:inherit;padding:10px 0 9px;font-size:12px;color:var(--mute)}
+  nav button.actief{color:var(--paars-d);font-weight:600}
+  nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  label.schakel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;
+    color:var(--tekst);font-size:16px;padding:12px 0 0}
+  .schakel .sub{font-size:13px;color:var(--mute);margin-top:2px}
+  .switch{position:relative;width:52px;height:32px;flex:0 0 auto}
+  .switch input{opacity:0;width:0;height:0;position:absolute}
+  .switch span{position:absolute;inset:0;background:#d9d1e4;border-radius:32px;transition:.2s}
+  .switch span::before{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;background:#fff;
+    border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .switch input:checked+span{background:var(--paars)}
+  .switch input:checked+span::before{transform:translateX(20px)}
+  .switch input:disabled+span{opacity:.45}
+  .klant-rij .sub{display:block;font-size:13px;color:var(--mute)}
+  .totaal-rij .km{display:block;font-size:13px;color:var(--mute);text-align:right}
+  .km-tabel{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+  .km-tabel th{font-weight:normal;color:var(--mute);font-size:13px;text-align:right;padding:4px 0 8px}
+  .km-tabel td{text-align:right;padding:8px 0;border-top:1px solid var(--paars-l)}
+  .km-tabel th:first-child,.km-tabel td:first-child{text-align:left;overflow-wrap:anywhere}
+  .km-tabel th+th,.km-tabel td+td{padding-left:10px;width:16%}
+  .km-tabel tr.som td{font-weight:600;border-top:1px solid var(--rand)}
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(46,39,56,.45);display:none;
+    align-items:flex-end;justify-content:center}
+  .overlay.open{display:flex}
+  .overlay .dialoog{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;
+    padding:18px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;animation:omhoog .2s ease-out}
+  .overlay.midden{align-items:center;z-index:60;padding:24px}
+  .overlay.midden .dialoog{border-radius:20px;max-width:360px;padding:20px}
+  .overlay.midden p{margin:0 0 18px;font-size:16px;line-height:1.45;white-space:pre-line}
+  @keyframes omhoog{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+  .dialoog-kop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .dialoog-kop h2{margin:0}
+  .sluit{background:none;border:none;font-size:22px;color:var(--mute);padding:6px 8px}
+  .knop.rood{color:#a0526a;border-color:#a0526a}
+  #bevestig-ja{background:#a0526a;border-color:#a0526a}
+  #bevestig-ja.neutraal{background:var(--paars);border-color:var(--paars)}
+  .melding{z-index:70;position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);
+    background:var(--tekst);color:#fff;padding:10px 16px;border-radius:20px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+  .melding.zicht{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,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" alt="">
+  <h1>Mijn <em>uren</em></h1>
+</header>
+
+<main>
+  <!-- TIMER -->
+  <section id="s-timer" class="scherm actief">
+    <div class="kaart">
+      <div id="geen-klanten" class="leeg" hidden>
+        Voeg eerst een klant toe.<br><br>
+        <button class="knop" onclick="toonScherm('klanten')">Klant toevoegen</button>
+      </div>
+      <div id="timer-inhoud">
+        <div class="veld">
+          <label for="klant-keuze">Klant</label>
+          <select id="klant-keuze"></select>
+          <label class="schakel" for="oplocatie">
+            <div><div>Op locatie</div><div class="sub" id="reis-info"></div></div>
+            <span class="switch"><input type="checkbox" id="oplocatie"><span></span></span>
+          </label>
+        </div>
+        <div class="teller" id="teller">0:00:00</div>
+        <div class="status" id="status">Klaar om te starten</div>
+        <button class="grote-knop" id="startstop">Start</button>
+        <div class="veld" id="notitie-veld" hidden style="margin-top:16px">
+          <label for="notitie">Notitie (optioneel)</label>
+          <input type="text" id="notitie" placeholder="Bijv. huisbezoek, overleg…">
+        </div>
+      </div>
+    </div>
+    <div class="kaart">
+      <h2>Vandaag</h2>
+      <div id="vandaag-lijst"></div>
+    </div>
+  </section>
+
+  <!-- OVERZICHT -->
+  <section id="s-overzicht" class="scherm">
+    <div class="periodes" id="periodes">
+      <button data-p="dag" class="actief">Vandaag</button>
+      <button data-p="week">Week</button>
+      <button data-p="maand">Maand</button>
+      <button data-p="vorige">Vorige mnd</button>
+      <button data-p="alles">Alles</button>
+      <button data-p="eigen">Kies…</button>
+    </div>
+    <div class="kaart rij" id="eigen-periode" hidden>
+      <div><label for="p-van">Van</label><input type="date" id="p-van"></div>
+      <div><label for="p-tot">Tot en met</label><input type="date" id="p-tot"></div>
+    </div>
+    <div class="kaart">
+      <h2>Totaal per klant</h2>
+      <div id="totalen"></div>
+    </div>
+    <div class="kaart" id="km-kaart" hidden>
+      <h2>Kilometers per klant</h2>
+      <table class="km-tabel" id="km-tabel"></table>
+    </div>
+    <div class="rij" style="margin-bottom:16px">
+      <button class="knop licht" onclick="exporteerCSV()">Uren CSV</button>
+      <button class="knop licht" onclick="exporteerKmCSV()">Km CSV</button>
+    </div>
+    <button class="knop licht vol" style="margin-bottom:16px" onclick="nieuweBoeking()">+ Uren achteraf toevoegen</button>
+    <div id="boekingen-lijst"></div>
+  </section>
+
+  <!-- KLANTEN -->
+  <section id="s-klanten" class="scherm">
+    <div class="kaart">
+      <h2>Klanten</h2>
+      <div class="veld"><label for="k-naam">Naam</label><input type="text" id="k-naam" placeholder="Naam van klant"></div>
+      <div class="rij veld">
+        <div><label for="k-km">Afstand enkele reis (km)</label><input type="number" id="k-km" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+        <div><label for="k-min">Reistijd enkele reis (min)</label><input type="number" id="k-min" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+      </div>
+      <p class="uitleg">Vul de enkele reis in. Staat "Op locatie" aan, dan telt de app heen en terug (×2) bij de boeking op.</p>
+      <div class="rij" style="margin-bottom:12px">
+        <button class="knop" id="k-opslaan" onclick="slaKlantOp()">Toevoegen</button>
+        <button class="knop licht" id="k-annuleer" onclick="annuleerBewerk()" hidden>Annuleren</button>
+      </div>
+      <div id="klanten-lijst"></div>
+    </div>
+    <div class="kaart">
+      <h2>Back-up</h2>
+      <p class="uitleg">Alles staat alleen op deze telefoon. Maak af en toe een back-up, bijvoorbeeld naar je bestanden of mail. Met een back-up kun je alles terugzetten, ook op een nieuwe telefoon.</p>
+      <div class="rij">
+        <button class="knop licht" onclick="maakBackup()">Back-up maken</button>
+        <button class="knop licht" onclick="document.getElementById('backup-bestand').click()">Terugzetten</button>
+      </div>
+      <input type="file" id="backup-bestand" accept=".json,application/json" hidden>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-s="timer" class="actief"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>Timer</button>
+  <button data-s="overzicht"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Overzicht</button>
+  <button data-s="klanten"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.7 2.5 3 5.2"/></svg>Klanten</button>
+</nav>
+
+
+<div class="overlay" id="boeking-dialoog">
+  <div class="dialoog" role="dialog" aria-modal="true" aria-labelledby="h-titel">
+    <div class="dialoog-kop"><h2 id="h-titel">Uren toevoegen</h2>
+      <button class="sluit" aria-label="Sluiten" onclick="sluitBoekingDialoog()">✕</button></div>
+    <div class="veld"><label for="h-klant">Klant</label><select id="h-klant"></select>
+      <label class="schakel" for="h-oplocatie">
+        <div><div>Op locatie</div><div class="sub" id="h-reis-info"></div></div>
+        <span class="switch"><input type="checkbox" id="h-oplocatie"><span></span></span>
+      </label></div>
+    <div class="veld"><label for="h-datum">Datum</label><input type="date" id="h-datum"></div>
+    <div class="rij veld">
+      <div><label for="h-start">Van</label><input type="time" id="h-start"></div>
+      <div><label for="h-eind">Tot</label><input type="time" id="h-eind"></div>
+    </div>
+    <div class="veld"><label for="h-pauze">Pauze (min, gaat van de werktijd af)</label>
+      <input type="number" id="h-pauze" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+    <div class="veld"><label for="h-extra-km">Extra gereden kilometers</label>
+      <input type="number" id="h-extra-km" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+    <div class="veld"><label for="h-notitie">Notitie (optioneel)</label><input type="text" id="h-notitie"></div>
+    <button class="knop vol" id="h-opslaan" onclick="voegHandmatigToe()">Toevoegen</button>
+    <button class="knop licht vol rood" id="h-verwijder" hidden style="margin-top:10px" onclick="verwijderBoeking(bewerkBoekingId)">Verwijderen</button>
+  </div>
+</div>
+
+<div class="overlay" id="stop-dialoog">
+  <div class="dialoog" role="dialog" aria-modal="true" aria-labelledby="stop-titel">
+    <div class="dialoog-kop"><h2 id="stop-titel">Timer stoppen</h2>
+      <button class="sluit" aria-label="Terug" onclick="sluitStop()">✕</button></div>
+    <p class="uitleg" id="stop-samenvatting"></p>
+    <div class="veld"><label for="stop-km">Extra gereden kilometers</label>
+      <input type="number" id="stop-km" inputmode="decimal" min="0" step="0.1" placeholder="0"></div>
+    <p class="uitleg">Bijvoorbeeld een omweg of een extra rit tussendoor. Laat leeg als er niets extra was.</p>
+    <button class="knop vol" onclick="bevestigStop()">Opslaan</button>
+    <button class="knop licht vol" style="margin-top:10px" onclick="sluitStop()">Timer laten doorlopen</button>
+  </div>
+</div>
+
+<div class="overlay midden" id="bevestig">
+  <div class="dialoog" role="alertdialog" aria-modal="true">
+    <p id="bevestig-tekst"></p>
+    <div class="rij">
+      <button class="knop licht" id="bevestig-nee">Annuleren</button>
+      <button class="knop" id="bevestig-ja">Verwijderen</button>
+    </div>
+  </div>
+</div>
+
+<div class="melding" id="melding"></div>
+
+<script>
+const KEY = 'uren-v1';
+let data = laad();
+let periode = 'dag';
+
+function laad(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if(d && Array.isArray(d.klanten) && Array.isArray(d.boekingen)) return d;
+  }catch(e){}
+  return {klanten:[], boekingen:[], lopend:null, laatsteKlant:null, opLocatie:false};
+}
+function bewaar(){ localStorage.setItem(KEY, JSON.stringify(data)); }
+function id(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function $(i){ return document.getElementById(i); }
+
+function melding(t){
+  const m = $('melding'); m.textContent = t; m.classList.add('zicht');
+  clearTimeout(melding.t); melding.t = setTimeout(()=>m.classList.remove('zicht'), 2000);
+}
+
+/* ---------- eigen dialogen (werken ook in een geïnstalleerde app) ---------- */
+function bevestig(tekst, jaTekst='Verwijderen', gevaarlijk=true){
+  return new Promise(res=>{
+    const o = $('bevestig');
+    $('bevestig-tekst').textContent = tekst;
+    $('bevestig-ja').textContent = jaTekst;
+    $('bevestig-ja').classList.toggle('neutraal', !gevaarlijk);
+    const klaar = v => { o.classList.remove('open'); werkScrollBij(); $('bevestig-ja').onclick = $('bevestig-nee').onclick = o.onclick = null; res(v); };
+    $('bevestig-ja').onclick = e => { e.stopPropagation(); klaar(true); };
+    $('bevestig-nee').onclick = e => { e.stopPropagation(); klaar(false); };
+    o.onclick = e => { if(e.target===o) klaar(false); };
+    o.classList.add('open'); werkScrollBij();
+  });
+}
+function werkScrollBij(){ document.body.style.overflow = document.querySelector('.overlay.open') ? 'hidden' : ''; }
+
+/* ---------- tijd-hulpjes ---------- */
+function duurKort(ms){ const m = Math.round(ms/60000); return Math.floor(m/60) + ':' + String(m%60).padStart(2,'0'); }
+function duurLang(ms){ const s = Math.max(0, Math.floor(ms/1000));
+  return Math.floor(s/3600) + ':' + String(Math.floor(s%3600/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+function klok(t){ return new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}); }
+function dagNaam(t){ return new Date(t).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+function datumISO(t){ const d=new Date(t); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function beginVanDag(t){ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
+
+function periodeGrenzen(p){
+  const nu = new Date();
+  const vandaag = beginVanDag(nu);
+  if(p==='dag') return [vandaag, Infinity];
+  if(p==='week'){ const wd=(nu.getDay()+6)%7; const d=new Date(vandaag); d.setDate(d.getDate()-wd); return [d.getTime(), Infinity]; }
+  if(p==='maand') return [new Date(nu.getFullYear(), nu.getMonth(), 1).getTime(), Infinity];
+  if(p==='vorige') return [new Date(nu.getFullYear(), nu.getMonth()-1, 1).getTime(), new Date(nu.getFullYear(), nu.getMonth(), 1).getTime()];
+  if(p==='eigen'){
+    const van = $('p-van').value, tot = $('p-tot').value;
+    const a = van ? new Date(van+'T00:00').getTime() : 0;
+    let b = Infinity;
+    if(tot){ const d = new Date(tot+'T00:00'); d.setDate(d.getDate()+1); b = d.getTime(); }
+    return [a, b];
+  }
+  return [0, Infinity];
+}
+function boekingenIn(p){
+  const [van,tot] = periodeGrenzen(p);
+  return data.boekingen.filter(b => b.start >= van && b.start < tot).sort((a,b)=>b.start-a.start);
+}
+function heeftReis(k){ return k && ((+k.reisKm||0) > 0 || (+k.reisMin||0) > 0); }
+function reisTekst(km, min){
+  const d = [];
+  if(min > 0) d.push('+ ' + duurKort(min*60000) + ' reistijd');
+  if(km > 0) d.push(String(km).replace('.',',') + ' km');
+  return d.join(' · ');
+}
+function retour(k){ return {km:(+k.reisKm||0)*2, min:(+k.reisMin||0)*2}; }
+function totaalKm(b){ return (b.reisKm||0) + (b.extraKm||0); }
+function werkMs(b){ return Math.max(0, b.eind - b.start - (b.pauzeMs||0)); }
+function totaalMs(b){ return werkMs(b) + (b.reisMin||0)*60000; }
+function kmTekst(km){ return (Math.round(km*10)/10).toString().replace('.',',') + ' km'; }
+function klantNaam(b){ const k = data.klanten.find(k=>k.id===b.klantId); return k ? k.naam : b.klantNaam; }
+
+/* ---------- navigatie ---------- */
+function toonScherm(s){
+  document.querySelectorAll('.scherm').forEach(e=>e.classList.toggle('actief', e.id==='s-'+s));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('actief', b.dataset.s===s));
+  window.scrollTo(0,0);
+  renderAlles();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>toonScherm(b.dataset.s));
+document.querySelectorAll('#periodes button').forEach(b=>b.onclick=()=>{
+  periode = b.dataset.p;
+  document.querySelectorAll('#periodes button').forEach(x=>x.classList.toggle('actief', x===b));
+  $('eigen-periode').hidden = periode!=='eigen';
+  if(periode==='eigen' && !$('p-van').value){
+    const nu = new Date();
+    $('p-van').value = datumISO(new Date(nu.getFullYear(), nu.getMonth(), 1));
+    $('p-tot').value = datumISO(nu);
+  }
+  renderOverzicht();
+});
+
+/* ---------- timer ---------- */
+function vulKlantKeuze(sel, gekozen){
+  const gesorteerd = [...data.klanten].sort((a,b)=>a.naam.localeCompare(b.naam,'nl'));
+  sel.innerHTML = gesorteerd.map(k=>`<option value="${k.id}">${esc(k.naam)}</option>`).join('');
+  if(gekozen && data.klanten.some(k=>k.id===gekozen)) sel.value = gekozen;
+}
+
+function renderTimer(){
+  const geen = data.klanten.length===0 && !data.lopend;
+  $('geen-klanten').hidden = !geen;
+  $('timer-inhoud').hidden = geen;
+  const sel = $('klant-keuze');
+  vulKlantKeuze(sel, data.lopend ? data.lopend.klantId : data.laatsteKlant);
+  const knop = $('startstop');
+  const kSel = data.lopend ? data.klanten.find(k=>k.id===data.lopend.klantId) : data.klanten.find(k=>k.id===sel.value);
+  const reisKm = data.lopend ? data.lopend.reisKm : (kSel ? retour(kSel).km : 0);
+  const reisMin = data.lopend ? data.lopend.reisMin : (kSel ? retour(kSel).min : 0);
+  const kanReis = reisKm > 0 || reisMin > 0;
+  const tg = $('oplocatie');
+  tg.disabled = !kanReis;
+  tg.checked = kanReis && (data.lopend ? data.lopend.opLocatie : data.opLocatie);
+  $('reis-info').textContent = kanReis ? reisTekst(reisKm, reisMin) + ' (heen en terug)' : 'Geen reis ingesteld voor deze klant';
+  if(data.lopend){
+    if(!data.klanten.some(k=>k.id===data.lopend.klantId)){
+      sel.innerHTML = `<option>${esc(data.lopend.klantNaam)}</option>`;
+    }
+    sel.disabled = true;
+    knop.textContent = 'Stop'; knop.classList.add('loopt');
+    $('status').textContent = (data.lopend.gestoptOm ? 'Gepauzeerd om ' + klok(data.lopend.gestoptOm) : 'Gestart om ' + klok(data.lopend.start)
+      + (data.lopend.pauzeMs >= 60000 ? ' · ' + Math.round(data.lopend.pauzeMs/60000) + ' min pauze' : '')) + (tg.checked && reisMin ? ' · + ' + duurKort(reisMin*60000) + ' reis' : '');
+    $('notitie-veld').hidden = false;
+    if(document.activeElement !== $('notitie')) $('notitie').value = data.lopend.notitie || '';
+  }else{
+    sel.disabled = false;
+    knop.textContent = 'Start'; knop.classList.remove('loopt');
+    $('status').textContent = 'Klaar om te starten';
+    $('notitie-veld').hidden = true;
+  }
+  tik();
+  // vandaag
+  const lijst = boekingenIn('dag');
+  $('vandaag-lijst').innerHTML = lijst.length
+    ? lijst.map(b=>`<div class="totaal-rij"><span>${esc(klantNaam(b))} <span style="color:var(--mute);font-size:14px">${klok(b.start)}–${klok(b.eind)}${b.opLocatie ? ' · incl. reis' : ''}</span></span><span class="getal">${duurKort(totaalMs(b))}</span></div>`).join('')
+      + `<div class="totaal-rij som"><span>Totaal</span><span class="getal">${duurKort(lijst.reduce((s,b)=>s+totaalMs(b),0))}</span></div>`
+    : '<div class="leeg">Nog niets geboekt vandaag</div>';
+}
+
+function tik(){
+  $('teller').textContent = data.lopend ? duurLang((data.lopend.gestoptOm || Date.now()) - data.lopend.start - (data.lopend.pauzeMs||0)) : '0:00:00';
+}
+setInterval(tik, 1000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ data = laad(); renderAlles(); } });
+
+$('klant-keuze').onchange = e => { data.laatsteKlant = e.target.value; bewaar(); renderTimer(); };
+$('oplocatie').onchange = e => {
+  if(data.lopend) data.lopend.opLocatie = e.target.checked; else data.opLocatie = e.target.checked;
+  bewaar(); renderTimer();
+};
+$('notitie').oninput = e => { if(data.lopend){ data.lopend.notitie = e.target.value; bewaar(); } };
+
+$('startstop').onclick = () => {
+  if(data.lopend){
+    openStop();
+    return;
+  }else{
+    const kid = $('klant-keuze').value;
+    const k = data.klanten.find(k=>k.id===kid);
+    if(!k) return;
+    data.lopend = {klantId:k.id, klantNaam:k.naam, start:Date.now(), notitie:'',
+      opLocatie: heeftReis(k) && !!data.opLocatie, reisKm:retour(k).km, reisMin:retour(k).min};
+    data.laatsteKlant = k.id;
+    bewaar();
+  }
+  if(navigator.vibrate) navigator.vibrate(30);
+  renderTimer();
+};
+
+$('p-van').onchange = $('p-tot').onchange = () => renderOverzicht();
+
+let stopEind = null;
+function openStop(){
+  const l = data.lopend; if(!l) return;
+  if(!l.gestoptOm){ l.gestoptOm = Date.now(); bewaar(); }   // timer pauzeert
+  stopEind = l.gestoptOm;
+  renderTimer();
+  const op = !!l.opLocatie && (l.reisKm > 0 || l.reisMin > 0);
+  $('stop-samenvatting').textContent = l.klantNaam + ' · ' + duurKort(stopEind - l.start - (l.pauzeMs||0)) + ' gewerkt'
+    + (op ? ' · ' + reisTekst(l.reisKm, l.reisMin) : '');
+  $('stop-km').value = '';
+  $('stop-dialoog').classList.add('open'); werkScrollBij();
+}
+function sluitStop(){   // "Timer laten doorlopen": pauze opheffen
+  stopEind = null;
+  if(data.lopend && data.lopend.gestoptOm){
+    data.lopend.pauzeMs = (data.lopend.pauzeMs||0) + (Date.now() - data.lopend.gestoptOm);   // pauze telt niet mee
+    delete data.lopend.gestoptOm; bewaar();
+  }
+  $('stop-dialoog').classList.remove('open'); werkScrollBij();
+  renderTimer();
+}
+function bevestigStop(){
+  const l = data.lopend; if(!l || !stopEind) return sluitStop();
+  const op = !!l.opLocatie && (l.reisKm > 0 || l.reisMin > 0);
+  const b = {id:id(), klantId:l.klantId, klantNaam:l.klantNaam, start:l.start, eind:stopEind, notitie:(l.notitie||'').trim(),
+    opLocatie:op, reisMin: op ? l.reisMin : 0, reisKm: op ? l.reisKm : 0, extraKm: getal($('stop-km').value),
+    pauzeMs: Math.round((l.pauzeMs||0)/60000)*60000};
+  data.boekingen.push(b);
+  data.lopend = null;
+  bewaar();
+  stopEind = null;
+  $('stop-dialoog').classList.remove('open'); werkScrollBij();
+  if(navigator.vibrate) navigator.vibrate(30);
+  melding('Geboekt: ' + duurKort(totaalMs(b)) + (totaalKm(b) ? ' · ' + kmTekst(totaalKm(b)) : ''));
+  renderAlles();
+}
+$('stop-dialoog').addEventListener('click', e => { if(e.target.id==='stop-dialoog') sluitStop(); });
+
+/* ---------- overzicht ---------- */
+function renderOverzicht(){
+  const lijst = boekingenIn(periode);
+  const per = {};
+  lijst.forEach(b=>{ const n = klantNaam(b); per[n] = per[n] || {ms:0, km:0, reis:0, extra:0};
+    per[n].ms += totaalMs(b); per[n].km += totaalKm(b); per[n].reis += b.reisKm||0; per[n].extra += b.extraKm||0; });
+  const rijen = Object.entries(per).sort((a,b)=>b[1].ms-a[1].ms);
+  const totaal = rijen.reduce((s,r)=>s+r[1].ms,0), somKm = rijen.reduce((s,r)=>s+r[1].km,0);
+  const kmSpan = km => km > 0 ? `<span class="km">${kmTekst(km)}</span>` : '';
+  $('totalen').innerHTML = rijen.length
+    ? rijen.map(([n,t])=>`<div class="totaal-rij"><span>${esc(n)}</span><span class="getal">${duurKort(t.ms)}${kmSpan(t.km)}</span></div>`).join('')
+      + `<div class="totaal-rij som"><span>Totaal</span><span class="getal">${duurKort(totaal)}${kmSpan(somKm)}</span></div>`
+    : '<div class="leeg">Geen uren in deze periode</div>';
+  // kilometers per klant
+  const kmRijen = rijen.filter(r=>r[1].km > 0).sort((a,b)=>b[1].km-a[1].km);
+  $('km-kaart').hidden = !kmRijen.length;
+  const km1 = v => (Math.round(v*10)/10).toString().replace('.',',');
+  const som = kmRijen.reduce((s,[,t])=>({reis:s.reis+t.reis, extra:s.extra+t.extra, km:s.km+t.km}), {reis:0,extra:0,km:0});
+  $('km-tabel').innerHTML = `<tr><th>Klant</th><th>Reis</th><th>Extra</th><th>Totaal</th></tr>`
+    + kmRijen.map(([n,t])=>`<tr><td>${esc(n)}</td><td>${km1(t.reis)}</td><td>${km1(t.extra)}</td><td>${km1(t.km)}</td></tr>`).join('')
+    + `<tr class="som"><td>Totaal</td><td>${km1(som.reis)}</td><td>${km1(som.extra)}</td><td>${km1(som.km)}</td></tr>`;
+
+  let html = '', huidigeDag = null;
+  lijst.forEach(b=>{
+    const d = datumISO(b.start);
+    if(d!==huidigeDag){ huidigeDag = d; html += `<div class="dag">${dagNaam(b.start)}</div>`; }
+    html += `<div class="boeking">
+      <div class="info">
+        <div class="klant">${esc(klantNaam(b))}</div>
+        <div class="tijd">${klok(b.start)} – ${klok(b.eind)}${b.opLocatie ? ' · ' + reisTekst(b.reisKm||0, b.reisMin||0).replace(' reistijd',' reis') : ''}${b.extraKm ? ' · + ' + kmTekst(b.extraKm) + ' extra' : ''}${b.pauzeMs ? ' · ' + Math.round(b.pauzeMs/60000) + ' min pauze' : ''}</div>
+        ${b.notitie ? `<div class="notitie">${esc(b.notitie)}</div>` : ''}
+      </div>
+      <div class="duur">${duurKort(totaalMs(b))}</div>
+      <button class="linkknop" aria-label="Wijzigen" onclick="bewerkBoeking('${b.id}')">✎</button>
+      <button class="linkknop weg" aria-label="Verwijderen" onclick="verwijderBoeking('${b.id}')">✕</button>
+    </div>`;
+  });
+  $('boekingen-lijst').innerHTML = html;
+
+}
+
+async function verwijderBoeking(bid){
+  const b = data.boekingen.find(x=>x.id===bid); if(!b) return;
+  if(!await bevestig(`Boeking verwijderen?\n${klantNaam(b)}, ${klok(b.start)}–${klok(b.eind)} (${duurKort(totaalMs(b))})`)) return;
+  data.boekingen = data.boekingen.filter(x=>x.id!==bid);
+  bewaar();
+  if(bewerkBoekingId===bid) sluitBoekingDialoog(); else renderAlles();
+  melding('Verwijderd');
+}
+
+function voegHandmatigToe(){
+  const kid = $('h-klant').value, datum = $('h-datum').value, van = $('h-start').value, tot = $('h-eind').value;
+  const orig = bewerkBoekingId ? data.boekingen.find(b=>b.id===bewerkBoekingId) : null;
+  const k = data.klanten.find(k=>k.id===kid) || (orig && orig.klantId===kid ? {id:kid, naam:orig.klantNaam} : null);
+  if(!k){ melding('Kies een klant'); return; }
+  if(!datum || !van || !tot){ melding('Vul datum en tijden in'); return; }
+  const start = new Date(datum+'T'+van).getTime();
+  let eind = new Date(datum+'T'+tot).getTime();
+  if(eind <= start) eind += 24*3600*1000; // over middernacht
+  const reis = reisVoorForm(kid);
+  const op = !!reis && $('h-oplocatie').checked;
+  const velden = {klantId:k.id, klantNaam:k.naam, start, eind, notitie:$('h-notitie').value.trim(),
+    opLocatie:op, reisMin: op ? reis.min : 0, reisKm: op ? reis.km : 0, extraKm: getal($('h-extra-km').value),
+    pauzeMs: Math.round(getal($('h-pauze').value))*60000};
+  let b;
+  if(orig){ b = Object.assign(orig, velden); melding('Bijgewerkt: ' + duurKort(totaalMs(b))); }
+  else{ b = Object.assign({id:id()}, velden); data.boekingen.push(b); melding('Toegevoegd: ' + duurKort(totaalMs(b))); }
+  bewaar();
+  sluitBoekingDialoog();
+  renderAlles();
+}
+
+let bewerkBoekingId = null;
+function hhmm(t){ const d=new Date(t); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+// Reis voor het formulier: bij wijzigen van dezelfde klant blijven de oorspronkelijke reiswaarden staan.
+function reisVoorForm(kid){
+  const orig = bewerkBoekingId ? data.boekingen.find(b=>b.id===bewerkBoekingId) : null;
+  if(orig && orig.klantId===kid && orig.opLocatie) return {km:orig.reisKm||0, min:orig.reisMin||0};
+  const k = data.klanten.find(k=>k.id===kid);
+  return heeftReis(k) ? retour(k) : null;
+}
+function renderHandmatigReis(){
+  const reis = reisVoorForm($('h-klant').value);
+  const tg = $('h-oplocatie');
+  tg.disabled = !reis;
+  if(tg.disabled) tg.checked = false;
+  $('h-reis-info').textContent = reis ? reisTekst(reis.km, reis.min) + ' (heen en terug)' : 'Geen reis ingesteld voor deze klant';
+}
+function openBoekingDialoog(){
+  $('boeking-dialoog').classList.add('open'); werkScrollBij();
+}
+function nieuweBoeking(){
+  bewerkBoekingId = null;
+  vulKlantKeuze($('h-klant'), data.laatsteKlant);
+  $('h-datum').value = datumISO(Date.now());
+  $('h-start').value = $('h-eind').value = $('h-notitie').value = $('h-extra-km').value = $('h-pauze').value = '';
+  renderHandmatigReis();
+  $('h-oplocatie').checked = !$('h-oplocatie').disabled && !!data.opLocatie;
+  $('h-titel').textContent = 'Uren toevoegen';
+  $('h-opslaan').textContent = 'Toevoegen';
+  $('h-verwijder').hidden = true;
+  openBoekingDialoog();
+}
+function bewerkBoeking(bid){
+  const b = data.boekingen.find(x=>x.id===bid); if(!b) return;
+  bewerkBoekingId = bid;
+  const sel = $('h-klant');
+  vulKlantKeuze(sel, b.klantId);
+  if(!data.klanten.some(k=>k.id===b.klantId)){
+    sel.insertAdjacentHTML('afterbegin', `<option value="${b.klantId}">${esc(b.klantNaam)}</option>`);
+    sel.value = b.klantId;
+  }
+  $('h-datum').value = datumISO(b.start);
+  $('h-start').value = hhmm(b.start);
+  $('h-eind').value = hhmm(b.eind);
+  $('h-notitie').value = b.notitie || '';
+  $('h-extra-km').value = b.extraKm || '';
+  $('h-pauze').value = b.pauzeMs ? Math.round(b.pauzeMs/60000) : '';
+  renderHandmatigReis();
+  $('h-oplocatie').checked = !!b.opLocatie && !$('h-oplocatie').disabled;
+  $('h-titel').textContent = 'Boeking wijzigen';
+  $('h-opslaan').textContent = 'Opslaan';
+  $('h-verwijder').hidden = false;
+  openBoekingDialoog();
+}
+function sluitBoekingDialoog(){
+  bewerkBoekingId = null;
+  $('boeking-dialoog').classList.remove('open'); werkScrollBij();
+  renderAlles();
+}
+$('boeking-dialoog').addEventListener('click', e => { if(e.target.id==='boeking-dialoog') sluitBoekingDialoog(); });
+$('h-klant').onchange = renderHandmatigReis;
+
+/* ---------- klanten ---------- */
+let bewerkId = null;
+function renderKlanten(){
+  const gesorteerd = [...data.klanten].sort((a,b)=>a.naam.localeCompare(b.naam,'nl'));
+  $('klanten-lijst').innerHTML = gesorteerd.length
+    ? gesorteerd.map(k=>`<div class="klant-rij"><span>${esc(k.naam)}<span class="sub">${heeftReis(k) ? 'Enkele reis: ' + reisTekst(+k.reisKm||0, +k.reisMin||0).replace('+ ','').replace(' reistijd','') : 'Geen reis ingesteld'}</span></span>
+        <button class="linkknop" onclick="bewerkKlant('${k.id}')">Wijzig</button>
+        <button class="linkknop weg" onclick="verwijderKlant('${k.id}')">Verwijder</button></div>`).join('')
+    : '<div class="leeg">Nog geen klanten</div>';
+}
+function getal(v){ const n = parseFloat(String(v).replace(',','.')); return isFinite(n) && n > 0 ? Math.round(n*10)/10 : 0; }
+function slaKlantOp(){
+  const naam = $('k-naam').value.trim();
+  if(!naam){ melding('Vul een naam in'); return; }
+  if(data.klanten.some(k=>k.id!==bewerkId && k.naam.toLowerCase()===naam.toLowerCase())){ melding('Bestaat al'); return; }
+  const reisKm = getal($('k-km').value), reisMin = Math.round(getal($('k-min').value));
+  if(bewerkId){
+    const k = data.klanten.find(x=>x.id===bewerkId);
+    if(k){
+      k.naam = naam; k.reisKm = reisKm; k.reisMin = reisMin;
+      data.boekingen.forEach(b=>{ if(b.klantId===k.id) b.klantNaam = naam; });
+      if(data.lopend && data.lopend.klantId===k.id){ data.lopend.klantNaam = naam; data.lopend.reisKm = reisKm*2; data.lopend.reisMin = reisMin*2; }
+    }
+    melding('Opgeslagen');
+  }else{
+    const k = {id:id(), naam, reisKm, reisMin};
+    data.klanten.push(k);
+    if(!data.laatsteKlant) data.laatsteKlant = k.id;
+    melding('Toegevoegd');
+  }
+  bewaar(); annuleerBewerk(); renderAlles();
+}
+function bewerkKlant(kid){
+  const k = data.klanten.find(x=>x.id===kid); if(!k) return;
+  bewerkId = kid;
+  $('k-naam').value = k.naam; $('k-km').value = k.reisKm || ''; $('k-min').value = k.reisMin || '';
+  $('k-opslaan').textContent = 'Opslaan'; $('k-annuleer').hidden = false;
+  window.scrollTo({top:0, behavior:'smooth'}); $('k-naam').focus();
+}
+function annuleerBewerk(){
+  bewerkId = null;
+  $('k-naam').value = $('k-km').value = $('k-min').value = '';
+  $('k-opslaan').textContent = 'Toevoegen'; $('k-annuleer').hidden = true;
+}
+async function verwijderKlant(kid){
+  const k = data.klanten.find(x=>x.id===kid); if(!k) return;
+  if(data.lopend && data.lopend.klantId===kid){ melding('Stop eerst de timer'); return; }
+  if(!await bevestig(`${k.naam} verwijderen?\nEerder geboekte uren blijven bewaard.`)) return;
+  data.klanten = data.klanten.filter(x=>x.id!==kid);
+  if(data.laatsteKlant===kid) data.laatsteKlant = null;
+  if(bewerkId===kid) annuleerBewerk();
+  bewaar(); renderAlles();
+}
+
+/* ---------- export & back-up ---------- */
+async function deelBestand(naam, inhoud, type){
+  const blob = new Blob([inhoud], {type});
+  try{
+    const file = new File([blob], naam, {type});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:naam});
+      return;
+    }
+  }catch(e){ if(e.name==='AbortError') return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = naam;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+function csvVeld(s){ s = String(s); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }
+function exporteerCSV(){
+  const lijst = boekingenIn(periode).slice().reverse();
+  if(!lijst.length){ melding('Geen uren in deze periode'); return; }
+  const uren = ms => (ms/3600000).toFixed(2).replace('.',',');
+  const rijen = [['Datum','Klant','Start','Eind','Op locatie','Pauze (min)','Werktijd (u:mm)','Reistijd (u:mm)','Totaal (u:mm)','Totaal (uren)','Reis km','Extra km','Totaal km','Notitie']];
+  lijst.forEach(b=>{
+    const werk = werkMs(b), reis = (b.reisMin||0)*60000;
+    rijen.push([datumISO(b.start), klantNaam(b), klok(b.start), klok(b.eind), b.opLocatie ? 'ja' : 'nee', Math.round((b.pauzeMs||0)/60000),
+      duurKort(werk), duurKort(reis), duurKort(werk+reis), uren(werk+reis), kmGetal(b.reisKm), kmGetal(b.extraKm), kmGetal(totaalKm(b)), b.notitie||'']);
+  });
+  const csv = '﻿' + rijen.map(r=>r.map(csvVeld).join(';')).join('\r\n');
+  deelBestand(`uren-${periodeNaam()}.csv`, csv, 'text/csv');
+}
+function kmGetal(v){ return (Math.round((v||0)*10)/10).toString().replace('.',','); }
+function periodeNaam(){
+  if(periode==='eigen') return ($('p-van').value || 'begin') + '-tm-' + ($('p-tot').value || 'nu');
+  return periode + '-' + datumISO(Date.now());
+}
+function exporteerKmCSV(){
+  const lijst = boekingenIn(periode);
+  const per = {};
+  lijst.forEach(b=>{ if(!totaalKm(b)) return; const n = klantNaam(b);
+    per[n] = per[n] || {ritten:0, reis:0, extra:0};
+    per[n].ritten++; per[n].reis += b.reisKm||0; per[n].extra += b.extraKm||0; });
+  const namen = Object.keys(per).sort((a,b)=>a.localeCompare(b,'nl'));
+  if(!namen.length){ melding('Geen kilometers in deze periode'); return; }
+  const [van, tot] = periodeGrenzen(periode);
+  const rijen = [['Periode', (van ? datumISO(van) : 'begin') + ' t/m ' + (tot===Infinity ? datumISO(Date.now()) : datumISO(tot-1))], [],
+    ['Klant','Ritten','Reis km','Extra km','Totaal km']];
+  const s = {ritten:0, reis:0, extra:0};
+  namen.forEach(n=>{ const t = per[n]; s.ritten += t.ritten; s.reis += t.reis; s.extra += t.extra;
+    rijen.push([n, t.ritten, kmGetal(t.reis), kmGetal(t.extra), kmGetal(t.reis+t.extra)]); });
+  rijen.push(['Totaal', s.ritten, kmGetal(s.reis), kmGetal(s.extra), kmGetal(s.reis+s.extra)]);
+  const csv = '\ufeff' + rijen.map(r=>r.map(csvVeld).join(';')).join('\r\n');
+  deelBestand(`kilometers-${periodeNaam()}.csv`, csv, 'text/csv');
+}
+function maakBackup(){
+  deelBestand(`uren-backup-${datumISO(Date.now())}.json`, JSON.stringify(data, null, 1), 'application/json');
+}
+$('backup-bestand').onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try{
+      const d = JSON.parse(r.result);
+      if(!Array.isArray(d.klanten) || !Array.isArray(d.boekingen)) throw 0;
+      if(!await bevestig(`Back-up terugzetten?\n${d.klanten.length} klanten, ${d.boekingen.length} boekingen.\nDe huidige gegevens worden vervangen.`, 'Terugzetten', false)){ e.target.value = ''; return; }
+      data = {klanten:d.klanten, boekingen:d.boekingen, lopend:d.lopend||null, laatsteKlant:d.laatsteKlant||null, opLocatie:!!d.opLocatie};
+      bewaar(); renderAlles(); melding('Back-up teruggezet');
+    }catch(err){ melding('Ongeldig back-upbestand'); }
+    e.target.value = '';
+  };
+  r.readAsText(f);
+};
+
+/* ---------- start ---------- */
+function renderAlles(){ renderTimer(); renderOverzicht(); renderKlanten(); }
+renderAlles();
+if(data.lopend && data.lopend.gestoptOm) openStop();   // app was gesloten met open stop-venster
+if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
